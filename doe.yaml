@@ -1,6 +1,6 @@
 schema: clf-lab-doe/v1
 family: live-2-prlane-tuning
-generation: 43
+generation: 44
 data_sha: null
 design: fractional-factorial
 design_note: '1/3 fraction: (feature_idx + layer_idx) mod 3 = model_idx mod 3'
@@ -124,63 +124,71 @@ factors:
 cells:
 - model: nb
   model_level:
-    alpha: 1.0
+    alpha: 2.0
   features: tfidf-char
   features_level:
     ngram_max: 4
   layer: dedup
-  id: g43-nb-tfidf-char-dedup-237a8b
+  id: g44-nb-tfidf-char-dedup-8172e9
 - model: nb
   model_level:
-    alpha: 0.5
-  features: tfidf-char
-  features_level:
-    ngram_max: 5
-  layer: augmented
-  id: g43-nb-tfidf-char-augmented-1368fa
-- model: nb
-  model_level:
-    alpha: 0.5
+    alpha: 1.0
   features: tfidf-char
   features_level:
     ngram_max: 3
   layer: augmented
-  id: g43-nb-tfidf-char-augmented-420995
+  id: g44-nb-tfidf-char-augmented-e2a06a
 - model: nb
   model_level:
     alpha: 1.0
   features: tfidf-char
   features_level:
-    ngram_max: 4
-  layer: augmented
-  id: g43-nb-tfidf-char-augmented-59833b
+    ngram_max: 3
+  layer: dedup
+  id: g44-nb-tfidf-char-dedup-f9421e
 - model: nb
   model_level:
-    alpha: 1.0
+    alpha: 2.0
   features: tfidf-char
   features_level:
     ngram_max: 3
   layer: raw
-  id: g43-nb-tfidf-char-raw-68993e
+  id: g44-nb-tfidf-char-raw-e20be1
 - model: nb
   model_level:
     alpha: 0.5
   features: hashing
   features_level:
     log2_features: 16
-  layer: augmented
-  id: g43-nb-hashing-augmented-bdb254
+  layer: dedup
+  id: g44-nb-hashing-dedup-23d926
 - model: nb
   model_level:
     alpha: 2.0
   features: tfidf-char
   features_level:
     ngram_max: 4
+  layer: augmented
+  id: g44-nb-tfidf-char-augmented-fbbc2e
+- model: nb
+  model_level:
+    alpha: 4.0
+  features: tfidf-char
+  features_level:
+    ngram_max: 4
   layer: raw
-  id: g43-nb-tfidf-char-raw-79a94d
+  id: g44-nb-tfidf-char-raw-8233fe
+- model: nb
+  model_level:
+    alpha: 0.5
+  features: hashing
+  features_level:
+    log2_features: 14
+  layer: augmented
+  id: g44-nb-hashing-augmented-260fef
 parent_top:
-- g42-nb-tfidf-char-raw-ebc62d
-- g42-nb-tfidf-char-raw-7f049e
-- g42-nb-tfidf-char-augmented-14c729
+- g43-nb-tfidf-char-raw-68993e
+- g43-nb-hashing-augmented-bdb254
+- g43-nb-tfidf-char-raw-79a94d
 minted_levels: []
-generated_ts: '2026-12-14T14:02:26Z'
+generated_ts: '2026-12-16T08:32:54Z'
