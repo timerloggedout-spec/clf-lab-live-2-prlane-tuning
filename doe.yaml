@@ -1,6 +1,6 @@
 schema: clf-lab-doe/v1
 family: live-2-prlane-tuning
-generation: 45
+generation: 46
 data_sha: null
 design: fractional-factorial
 design_note: '1/3 fraction: (feature_idx + layer_idx) mod 3 = model_idx mod 3'
@@ -125,73 +125,63 @@ factors:
 cells:
 - model: nb
   model_level:
-    alpha: 4.0
-  features: tfidf-char
+    alpha: 1.0
+  features: hashing
   features_level:
-    ngram_max: 3
+    log2_features: 14
   layer: raw
-  id: g45-nb-tfidf-char-raw-165f84
-- model: nb
-  model_level:
-    alpha: 2.0
-  features: tfidf-char
-  features_level:
-    ngram_max: 3
-  layer: augmented
-  id: g45-nb-tfidf-char-augmented-79b720
+  id: g46-nb-hashing-raw-0be156
 - model: nb
   model_level:
     alpha: 0.5
   features: hashing
   features_level:
     log2_features: 12
+  layer: dedup
+  id: g46-nb-hashing-dedup-efc39f
+- model: nb
+  model_level:
+    alpha: 1.0
+  features: hashing
+  features_level:
+    log2_features: 12
   layer: augmented
-  id: g45-nb-hashing-augmented-86609f
+  id: g46-nb-hashing-augmented-84628d
+- model: nb
+  model_level:
+    alpha: 0.5
+  features: hashing
+  features_level:
+    log2_features: 12
+  layer: raw
+  id: g46-nb-hashing-raw-64dc56
+- model: nb
+  model_level:
+    alpha: 0.1
+  features: hashing
+  features_level:
+    log2_features: 12
+  layer: augmented
+  id: g46-nb-hashing-augmented-d635b6
 - model: nb
   model_level:
     alpha: 0.1
   features: hashing
   features_level:
     log2_features: 14
-  layer: augmented
-  id: g45-nb-hashing-augmented-c15226
-- model: nb
-  model_level:
-    alpha: 1.0
-  features: hashing
-  features_level:
-    log2_features: 14
-  layer: augmented
-  id: g45-nb-hashing-augmented-1fd3bb
-- model: nb
-  model_level:
-    alpha: 0.5
-  features: hashing
-  features_level:
-    log2_features: 14
   layer: dedup
-  id: g45-nb-hashing-dedup-c91cbe
+  id: g46-nb-hashing-dedup-1758f2
 - model: nb
   model_level:
-    alpha: 0.5
+    alpha: 0.02
   features: hashing
   features_level:
     log2_features: 14
-  layer: raw
-  id: g45-nb-hashing-raw-cf8555
-- model: nb
-  model_level:
-    alpha: 2.0
-  features: tfidf-char
-  features_level:
-    ngram_max: 3
-  layer: dedup
-  id: g45-nb-tfidf-char-dedup-febd70
+  layer: augmented
+  id: g46-nb-hashing-augmented-282cd9
 parent_top:
-- g44-nb-hashing-augmented-260fef
-- g44-nb-tfidf-char-raw-e20be1
-- g44-nb-hashing-dedup-23d926
-minted_levels:
-- factor: features.hashing.log2_features
-  new_level: 12
-generated_ts: '2026-12-16T21:03:15Z'
+- g45-nb-hashing-raw-cf8555
+- g45-nb-hashing-augmented-c15226
+- g45-nb-hashing-augmented-86609f
+minted_levels: []
+generated_ts: '2026-12-17T05:50:25Z'
