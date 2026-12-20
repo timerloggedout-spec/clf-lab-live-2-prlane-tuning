@@ -1,6 +1,6 @@
 schema: clf-lab-doe/v1
 family: live-2-prlane-tuning
-generation: 58
+generation: 59
 data_sha: null
 design: fractional-factorial
 design_note: '1/3 fraction: (feature_idx + layer_idx) mod 3 = model_idx mod 3'
@@ -125,31 +125,23 @@ factors:
 cells:
 - model: nb
   model_level:
-    alpha: 4.0
-  features: tfidf-word
-  features_level:
-    ngram_max: 2
-  layer: raw
-  id: g58-nb-tfidf-word-raw-ce0bd7
-- model: nb
-  model_level:
-    alpha: 4.0
-  features: tfidf-word
-  features_level:
-    ngram_max: 2
-  layer: augmented
-  id: g58-nb-tfidf-word-augmented-cf95d5
-- model: nb
-  model_level:
     alpha: 2.0
   features: tfidf-word
   features_level:
     ngram_max: 2
-  layer: dedup
-  id: g58-nb-tfidf-word-dedup-a31ac9
+  layer: raw
+  id: g59-nb-tfidf-word-raw-c6c84b
+- model: nb
+  model_level:
+    alpha: 4.0
+  features: tfidf-word
+  features_level:
+    ngram_max: 1
+  layer: raw
+  id: g59-nb-tfidf-word-raw-b96952
 parent_top:
-- g57-nb-tfidf-word-dedup-e6407c
-- g57-nb-tfidf-word-dedup-e6407c
-- g57-nb-tfidf-word-dedup-e6407c
+- g58-nb-tfidf-word-raw-ce0bd7
+- g58-nb-tfidf-word-raw-ce0bd7
+- g58-nb-tfidf-word-raw-ce0bd7
 minted_levels: []
-generated_ts: '2026-12-20T17:20:44Z'
+generated_ts: '2026-12-20T21:35:51Z'
